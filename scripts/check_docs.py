@@ -2,14 +2,21 @@
 """Check repository documentation without contacting dataset hosts."""
 
 import re
+from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "docs" / "具身智能真机数据集调研与数据资产选型报告.md"
+REPORTS = (
+    ROOT / "docs" / "具身智能真机数据集调研与数据资产选型报告.md",
+    ROOT / "docs" / "report.en.md",
+)
 SECTION = re.compile(r"^# (\d+)\. ", re.MULTILINE)
+NUMBERED_HEADING = re.compile(r"^(#+) (\d+(?:\.\d+)*)(?:\.| )", re.MULTILINE)
 RELATIVE_LINK = re.compile(r"\]\(([^\s)]+)\)")
+SOURCE_LINK = re.compile(r"\]\[(src-[a-z0-9-]+)\]")
+SOURCE_DEFINITION = re.compile(r"^\[(src-[a-z0-9-]+)\]: https?://\S+$", re.MULTILINE)
 
 
 def cells(line):
@@ -38,6 +45,11 @@ def check_links(path, content):
         if not destination.exists():
             yield f"{path}: 找不到相对链接 {link}"
 
+    definitions = Counter(SOURCE_DEFINITION.findall(content))
+    for reference in sorted(set(SOURCE_LINK.findall(content))):
+        if definitions[reference] != 1:
+            yield f"{path}: 引用 {reference} 必须有且仅有一条来源定义"
+
 
 def check_scores(content):
     sections = re.split(r"^## 7\.[123] .*$", content, maxsplit=3, flags=re.MULTILINE)
@@ -63,7 +75,7 @@ def check_scores(content):
 
     score_rows = [
         cells(line) for line in sections[2].splitlines()
-        if line.startswith("|") and not line.startswith(("| 数据集 |", "| ---"))
+        if line.startswith("|") and not line.startswith(("| 数据集 |", "| Dataset |", "| ---"))
     ]
     if not score_rows:
         yield "第 7.2 节缺少评分行"
@@ -89,10 +101,13 @@ def main():
         errors.extend(check_tables(path, content))
         errors.extend(check_links(path, content))
 
-    report = REPORT.read_text(encoding="utf-8")
-    if SECTION.findall(report) != [str(number) for number in range(1, 21)]:
-        errors.append("报告应按顺序包含第 1 至第 20 节")
-    errors.extend(check_scores(report))
+    reports = [path.read_text(encoding="utf-8") for path in REPORTS]
+    for path, report in zip(REPORTS, reports):
+        if SECTION.findall(report) != [str(number) for number in range(1, 21)]:
+            errors.append(f"{path}: 报告应按顺序包含第 1 至第 20 节")
+        errors.extend(f"{path}: {error}" for error in check_scores(report))
+    if NUMBERED_HEADING.findall(reports[0]) != NUMBERED_HEADING.findall(reports[1]):
+        errors.append("中英文报告的章节与小节编号应一致")
 
     for error in errors:
         print(error)
