@@ -1,0 +1,1697 @@
+{
+  "datasets": [
+    {
+      "id": "hubego-100k",
+      "name": "HubEgo-100K",
+      "ref": "src-hubego-100k",
+      "section": "6.1",
+      "publication": {
+        "zh": "2026-11-16 论文；2026-12 第三批",
+        "en": "Paper on 2026-11-16; third release in December 2026"
+      },
+      "publisher": "Hub Labs",
+      "viewpoint": {
+        "zh": "头戴单目手机",
+        "en": "Monocular head-mounted phone"
+      },
+      "formats": "LeRobot v3 / MCAP",
+      "modalities": {
+        "zh": "1080p/30 RGB、原始与帧对齐 IMU、任务说明",
+        "en": "1080p/30 RGB, native and frame-aligned IMU, and task descriptions"
+      },
+      "value": {
+        "zh": "真实工作场景的大规模人类示范",
+        "en": "Large-scale human demonstrations from real workplaces"
+      },
+      "first_step": {
+        "zh": "获批后按第三批清单取小分片，对照原始与帧对齐 IMU，检查重复采样标记。",
+        "en": "After access is granted, select a small shard from the third release. Compare native and frame-aligned IMU and check repeated-sample flags."
+      },
+      "verification_note": {
+        "zh": "论文首批、发布方三批累计与采集目标分别计量；任务说明不提供真机控制动作。",
+        "en": "Keep the first paper release, cumulative releases and collection target separate. Task descriptions do not provide robot commands."
+      },
+      "privacy_note": {
+        "zh": "含工地、工厂、商铺和居家作业；公开示例前检查人员、地点和专有流程是否可识别。",
+        "en": "Footage includes sites, factories, shops and home work. Check for identifiable people, locations and proprietary workflows before sharing examples."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "gated",
+        "license": "CC BY 4.0",
+        "note": {
+          "zh": "Hugging Face 自动门控，须提交访问表。数据卡说明许可含商业用途，使用时归因。",
+          "en": "Hugging Face automatically gates files behind an access form. The card includes commercial use under attribution terms."
+        },
+        "source_ids": [
+          "card",
+          "files"
+        ]
+      },
+      "releases": [
+        {
+          "id": "v1-paper",
+          "scope": "paper",
+          "label": {
+            "zh": "论文首批 v1",
+            "en": "First release in paper v1"
+          },
+          "metrics": [
+            {
+              "value": 10124,
+              "unit": "hours"
+            }
+          ],
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "id": "releases-1-3",
+          "scope": "released",
+          "label": {
+            "zh": "第 1–3 批累计",
+            "en": "Cumulative releases 1–3"
+          },
+          "metrics": [
+            {
+              "value": 30120,
+              "unit": "hours"
+            },
+            {
+              "value": 216372,
+              "unit": "episodes"
+            },
+            {
+              "value": 24333,
+              "unit": "contributors"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        },
+        {
+          "id": "collection-target",
+          "scope": "target",
+          "label": {
+            "zh": "采集目标",
+            "en": "Collection target"
+          },
+          "metrics": [
+            {
+              "value": 100000,
+              "unit": "hours"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "imu": "R/E",
+        "language": "H"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "第三批数据卡",
+            "en": "Release 3 data card"
+          },
+          "url": "https://huggingface.co/datasets/HubLabs/HubEgo-100K"
+        },
+        {
+          "id": "files",
+          "label": {
+            "zh": "文件与申请",
+            "en": "Files and access"
+          },
+          "url": "https://huggingface.co/datasets/HubLabs/HubEgo-100K/tree/main"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "首批论文",
+            "en": "First-release paper"
+          },
+          "url": "https://arxiv.org/abs/2611.21938"
+        }
+      ]
+    },
+    {
+      "id": "wake-egocentric-100h",
+      "name": "Wake Egocentric 100h",
+      "ref": "src-wake-egocentric-100h",
+      "section": "6.1",
+      "publication": {
+        "zh": "2026-11 发布；2026-12 更新",
+        "en": "Released in November and updated in December 2026"
+      },
+      "publisher": "Wake",
+      "viewpoint": {
+        "zh": "头戴手机",
+        "en": "Head-mounted phone"
+      },
+      "formats": "LeRobot v3 / MP4 / Parquet",
+      "modalities": {
+        "zh": "30 fps RGB、对齐 IMU、任务描述",
+        "en": "30 fps RGB, aligned IMU and task descriptions"
+      },
+      "value": {
+        "zh": "验证视频与 IMU 接入、解码和时间轴",
+        "en": "Video and IMU ingest, decoding and timestamp checks"
+      },
+      "first_step": {
+        "zh": "获取访问后先读 Parquet 元数据，再取一个视频分片检查 IMU 缺帧和动作字段。",
+        "en": "After obtaining access, inspect Parquet metadata first, then check one video shard for missing IMU samples and action fields."
+      },
+      "verification_note": {
+        "zh": "主版 action/state 均为零占位，未发布手部追踪；样本手部字段单独核对。",
+        "en": "The main export zero-fills action and state fields and ships no hand tracking. Check the sample's hand fields separately."
+      },
+      "privacy_note": {
+        "zh": "包含人员自录的家庭与工作视频，核对采集方的隐私和撤回流程。",
+        "en": "These are self-recorded home and workplace videos. Review the publisher's privacy and removal process."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "gated",
+        "license": "Apache-2.0",
+        "note": {
+          "zh": "数据卡称可公开下载；Hugging Face API 对主版和样本都显示自动门控。",
+          "en": "The cards describe public download, while the Hugging Face API identifies both the main release and sample as automatically gated."
+        },
+        "source_ids": [
+          "card",
+          "sample"
+        ]
+      },
+      "releases": [
+        {
+          "id": "100h-export",
+          "scope": "released",
+          "label": {
+            "zh": "主版导出",
+            "en": "Main export"
+          },
+          "metrics": [
+            {
+              "value": 100.3,
+              "unit": "hours"
+            },
+            {
+              "value": 926,
+              "unit": "episodes"
+            },
+            {
+              "value": 160,
+              "unit": "tasks"
+            },
+            {
+              "value": 448,
+              "unit": "contributors"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        },
+        {
+          "id": "10h-sample",
+          "scope": "sample",
+          "label": {
+            "zh": "单列样本",
+            "en": "Separate sample"
+          },
+          "metrics": [
+            {
+              "value": 10.21,
+              "unit": "hours"
+            },
+            {
+              "value": 242,
+              "unit": "episodes"
+            }
+          ],
+          "source_ids": [
+            "sample"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "audio": "—",
+        "imu": "R/△",
+        "hand": "—",
+        "language": "H",
+        "actions": "—"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "100h 数据卡",
+            "en": "100h data card"
+          },
+          "url": "https://huggingface.co/datasets/wake-inc/egocentric-100h"
+        },
+        {
+          "id": "sample",
+          "label": {
+            "zh": "10h 样本",
+            "en": "10h sample"
+          },
+          "url": "https://huggingface.co/datasets/wake-inc/wake-egocentric-10h-sample"
+        },
+        {
+          "id": "publisher",
+          "label": {
+            "zh": "发布页",
+            "en": "Publisher's releases"
+          },
+          "url": "https://wake.inc/datasets/"
+        }
+      ]
+    },
+    {
+      "id": "robomocap",
+      "name": "RoboMoCap",
+      "ref": "src-robomocap",
+      "section": "6.1",
+      "publication": "2026-11-07",
+      "publisher": {
+        "zh": "BitRobot Foundation 等",
+        "en": "BitRobot Foundation and collaborators"
+      },
+      "viewpoint": {
+        "zh": "头戴、腕部和外部同步机位",
+        "en": "Synchronized head, wrist and external views"
+      },
+      "formats": {
+        "zh": "视频、动捕轨迹、传感器日志和标定",
+        "en": "Video, motion-capture tracks, sensor logs and calibration"
+      },
+      "modalities": {
+        "zh": "6 路头戴、2 路腕部、外部视频、音频、IMU、120 Hz 光学全身运动、物体扫描",
+        "en": "Six head cameras, two wrist cameras, external video, audio, IMU, 120 Hz optical full-body motion and object scans"
+      },
+      "value": {
+        "zh": "用多视角数据监督真实人体运动、行走与行走中操作",
+        "en": "Multiview supervision for human motion, locomotion and manipulation while moving"
+      },
+      "first_step": {
+        "zh": "按参与者取小包，核对机位、传感器与动捕时间戳、标定和坐标系。",
+        "en": "Select a small participant subset and verify view IDs, sensor and motion-capture timestamps, calibration and coordinate frames."
+      },
+      "verification_note": {
+        "zh": "头戴、腕部和外部流独立记账。区分光学标记与拟合后位姿。",
+        "en": "Track head, wrist and external streams separately. Distinguish optical markers from fitted motion."
+      },
+      "privacy_note": {
+        "zh": "外部视频、声音和全身动捕可能识别人；对外示例按实际流核查。",
+        "en": "External video, audio and full-body motion can identify people. Review the specific streams before sharing examples."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "open",
+        "license": "CC BY 4.0",
+        "note": {
+          "zh": "数据卡及托管目录公开。代码尚未随该数据卡发布。",
+          "en": "The dataset card and file listing are public. The card lists code as coming soon."
+        },
+        "source_ids": [
+          "card"
+        ]
+      },
+      "releases": [
+        {
+          "id": "hosted",
+          "scope": "released",
+          "label": {
+            "zh": "托管数据卡口径",
+            "en": "Hosted data-card figures"
+          },
+          "metrics": [
+            {
+              "value": 200,
+              "unit": "hours",
+              "qualifier": "at_least"
+            },
+            {
+              "value": 14,
+              "unit": "participants"
+            },
+            {
+              "value": 290,
+              "unit": "activities",
+              "qualifier": "at_least"
+            }
+          ],
+          "source_ids": [
+            "card",
+            "paper"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "audio": "R",
+        "imu": "R",
+        "hand": "E/△",
+        "body": "R/E",
+        "calibration": "R",
+        "geometry": "R/E",
+        "actions": "H",
+        "interaction": "R/H"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "数据卡",
+            "en": "Data card"
+          },
+          "url": "https://huggingface.co/datasets/BitRobot/robomocap"
+        },
+        {
+          "id": "project",
+          "label": {
+            "zh": "项目页",
+            "en": "Project"
+          },
+          "url": "https://bitrobot-foundation.github.io/robomocap/"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2611.10994"
+        }
+      ]
+    },
+    {
+      "id": "rekadaily-10k",
+      "name": "RekaDaily-10k",
+      "ref": "src-rekadaily-10k",
+      "section": "6.1",
+      "publication": {
+        "zh": "2026-08-06 公告；2026-09-16 两档完整发布公告",
+        "en": "Announced 2026-08-06; both tiers announced live 2026-09-16"
+      },
+      "publisher": "Reka AI",
+      "viewpoint": {
+        "zh": "头戴及手持手机，以采集项目和样本核对机位",
+        "en": "Head-mounted and handheld phones; check the collection project and samples for viewpoint"
+      },
+      "formats": {
+        "zh": "原始录像与派生片段；WebDataset、MP4、JSON、Parquet",
+        "en": "Raw recordings and derived clips; WebDataset, MP4, JSON and Parquet"
+      },
+      "modalities": {
+        "zh": "居家与商业场景 RGB；原始层部分有 IMU；派生层含自动描述和问答",
+        "en": "Home and commercial RGB; IMU for part of the raw release; generated captions and QA for processed clips"
+      },
+      "value": {
+        "zh": "家庭任务视频预训练与弱语义监督",
+        "en": "Household video pretraining and weak semantic supervision"
+      },
+      "first_step": {
+        "zh": "先按采集项目排除已知手持子集并抽查视角，再用原始视频 ID 划分训练和评测；按 has_imu 筛选传感器记录。",
+        "en": "Exclude the known handheld subset by collection project, verify views on samples, then split by source video ID. Use has_imu to select sensor recordings."
+      },
+      "verification_note": {
+        "zh": "两档按视频 ID 相连，时长不可相加。数据卡说明自动问答和描述未经人工验证，任务标签来源另列。",
+        "en": "Join the two tiers by video ID and count their durations separately. The card distinguishes model-generated QA and captions from collection-side task annotations."
+      },
+      "privacy_note": {
+        "zh": "包含家庭和小型商业环境。发布方说明有匿名化和筛查，仍需检查视频中的身份线索。",
+        "en": "The dataset includes homes and small businesses. The publisher describes metadata removal and screening; check the selected footage for residual identifiers."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "open",
+        "license": "Apache-2.0",
+        "note": {
+          "zh": "原始与派生托管档均未设置门控，同用 Apache-2.0。",
+          "en": "Both hosted tiers are ungated and use Apache-2.0."
+        },
+        "source_ids": [
+          "raw",
+          "processed",
+          "announcement"
+        ]
+      },
+      "releases": [
+        {
+          "id": "raw",
+          "scope": "released",
+          "label": {
+            "zh": "原始录像",
+            "en": "Raw recordings"
+          },
+          "metrics": [
+            {
+              "value": 10865,
+              "unit": "hours"
+            },
+            {
+              "value": 412050,
+              "unit": "videos"
+            }
+          ],
+          "source_ids": [
+            "raw",
+            "announcement"
+          ]
+        },
+        {
+          "id": "raw-imu",
+          "scope": "released",
+          "label": {
+            "zh": "原始档中的 IMU 子集",
+            "en": "IMU subset of the raw tier"
+          },
+          "metrics": [
+            {
+              "value": 3000,
+              "unit": "hours",
+              "qualifier": "approx"
+            }
+          ],
+          "source_ids": [
+            "announcement"
+          ]
+        },
+        {
+          "id": "processed",
+          "scope": "released",
+          "label": {
+            "zh": "派生片段",
+            "en": "Derived clips"
+          },
+          "metrics": [
+            {
+              "value": 10200,
+              "unit": "hours"
+            },
+            {
+              "value": 6373064,
+              "unit": "clips"
+            }
+          ],
+          "source_ids": [
+            "processed",
+            "announcement"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "imu": "R/△",
+        "calibration": "R/E/△",
+        "language": "H/A",
+        "qa": "A",
+        "actions": "H/A",
+        "interaction": "A"
+      },
+      "sources": [
+        {
+          "id": "raw",
+          "label": {
+            "zh": "原始数据卡",
+            "en": "Raw data card"
+          },
+          "url": "https://huggingface.co/datasets/RekaAI/RekaDaily-10k-raw"
+        },
+        {
+          "id": "processed",
+          "label": {
+            "zh": "派生数据卡",
+            "en": "Processed data card"
+          },
+          "url": "https://huggingface.co/datasets/RekaAI/RekaDaily-10k-processed"
+        },
+        {
+          "id": "announcement",
+          "label": {
+            "zh": "发布公告",
+            "en": "Release announcement"
+          },
+          "url": "https://reka.ai/news/rekadaily-10k-egocentric-household-manipulation-data"
+        }
+      ]
+    },
+    {
+      "id": "gen-humanego",
+      "name": "Gen-HumanEgo",
+      "ref": "src-gen-humanego",
+      "section": "6.1",
+      "publication": "2026-09-23",
+      "publisher": "GenRobot",
+      "viewpoint": {
+        "zh": "头戴多相机",
+        "en": "Head-mounted multicamera rig"
+      },
+      "formats": {
+        "zh": "同步六视角 MCAP、任务及子任务标注",
+        "en": "Synchronized six-view MCAP with task and subtask annotations"
+      },
+      "modalities": {
+        "zh": "RGB、模型估计的手部三维关键点和网格、深度、任务及子任务描述",
+        "en": "RGB, model-estimated 3D hand keypoints and meshes, depth, and task and subtask descriptions"
+      },
+      "value": {
+        "zh": "多视角手物表征与数据接入对照",
+        "en": "Multiview hand–object representations and ingest benchmarks"
+      },
+      "first_step": {
+        "zh": "获批后抽一条 MCAP，核对相机流、时间戳、深度和标注字段的来源。",
+        "en": "After access is granted, inspect one MCAP for camera streams, timestamps, depth and annotation provenance."
+      },
+      "verification_note": {
+        "zh": "深度和手部属于模型产物。该发布与 [Gen-EgoData][src-gen-egodata] 工程样例单列。",
+        "en": "Depth and hand data are model outputs. Track this release separately from the [Gen-EgoData][src-gen-egodata] engineering sample."
+      },
+      "privacy_note": {
+        "zh": "含真实任务活动和估计的人体手部运动；检查拟公开内容中可识别的人、物与地点。",
+        "en": "Real tasks and estimated hand trajectories may identify people, objects or locations. Review the content before sharing examples."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "gated",
+        "license": "CC BY-SA 4.0",
+        "note": {
+          "zh": "官方数据卡称登录并提交 Hugging Face 访问表后自动获批。",
+          "en": "The official card says access is granted automatically after sign-in and submission of the Hugging Face form."
+        },
+        "source_ids": [
+          "card",
+          "files"
+        ]
+      },
+      "releases": [
+        {
+          "id": "hosted",
+          "scope": "released",
+          "label": {
+            "zh": "托管数据卡口径",
+            "en": "Hosted data-card figures"
+          },
+          "metrics": [
+            {
+              "value": 1847.7,
+              "unit": "hours"
+            },
+            {
+              "value": 44632,
+              "unit": "episodes"
+            },
+            {
+              "value": 10257,
+              "unit": "tasks"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "depth": "E",
+        "hand": "E",
+        "geometry": "E",
+        "language": "A",
+        "actions": "A"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "数据卡",
+            "en": "Data card"
+          },
+          "url": "https://huggingface.co/datasets/genrobot2025/Gen-HumanEgo"
+        },
+        {
+          "id": "files",
+          "label": {
+            "zh": "文件与申请",
+            "en": "Files and access"
+          },
+          "url": "https://huggingface.co/datasets/genrobot2025/Gen-HumanEgo/tree/main"
+        },
+        {
+          "id": "announcement",
+          "label": {
+            "zh": "发布公告",
+            "en": "Release announcement"
+          },
+          "url": "https://www.gen-robot.org/blog/gen-human-ego"
+        }
+      ]
+    },
+    {
+      "id": "touchscale",
+      "name": "TouchScale",
+      "ref": "src-touchscale",
+      "section": "6.1",
+      "publication": "2026-10-07",
+      "publisher": "TouchScale / 2077AI",
+      "viewpoint": {
+        "zh": "头戴 RGB-D 与双腕 RGB",
+        "en": "Head-mounted RGB-D and bilateral wrist RGB"
+      },
+      "formats": {
+        "zh": "同步视频、触觉 NPZ、对齐 HDF5、标定与物体网格",
+        "en": "Synchronized video, tactile NPZ, aligned HDF5, calibration and object meshes"
+      },
+      "modalities": {
+        "zh": "头戴 RGB-D、腕部 RGB、双手触觉、IMU、语言任务与物体网格",
+        "en": "Head-mounted RGB-D, wrist RGB, bilateral touch, IMU, language instructions and object meshes"
+      },
+      "value": {
+        "zh": "视频与触觉对时及接触丰富的操作监督",
+        "en": "Video/touch alignment and contact-rich manipulation supervision"
+      },
+      "first_step": {
+        "zh": "从预览选择一条会话，检查原始时间戳、对齐 HDF5、Kalibr 标定和触觉缺失。",
+        "en": "Select one preview session and check native timestamps, aligned HDF5, Kalibr calibration and missing tactile values."
+      },
+      "verification_note": {
+        "zh": "托管规模与论文分列。触觉采样频率随会话变化，需以时间戳为准；视角与触觉不等于手部位姿。",
+        "en": "Separate the hosted tier from the paper corpus. Tactile sampling rates vary by session, so use timestamps. Views and tactile signals do not provide hand poses."
+      },
+      "privacy_note": {
+        "zh": "真实操作环境和触觉可能暴露个体行为与设施，发布示例前核对使用范围和可识别线索。",
+        "en": "Real work environments and tactile traces can reveal behavior or facilities. Check permissible use and identifying details before sharing examples."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "gated",
+        "license": "CC BY-NC 4.0",
+        "note": {
+          "zh": "托管数据受控；许可覆盖署名的非商业研究及教育，商业用途需联系发布方。",
+          "en": "The hosted files are gated. The card describes attributed noncommercial research and education and directs commercial users to the publisher."
+        },
+        "source_ids": [
+          "card"
+        ]
+      },
+      "releases": [
+        {
+          "id": "paper-corpus",
+          "scope": "paper",
+          "label": {
+            "zh": "论文语料",
+            "en": "Paper corpus"
+          },
+          "metrics": [
+            {
+              "value": 500,
+              "unit": "hours"
+            }
+          ],
+          "source_ids": [
+            "project",
+            "paper"
+          ]
+        },
+        {
+          "id": "hosted",
+          "scope": "released",
+          "label": {
+            "zh": "托管数据卡口径",
+            "en": "Hosted data-card figures"
+          },
+          "metrics": [
+            {
+              "value": 100,
+              "unit": "hours"
+            },
+            {
+              "value": 15324,
+              "unit": "episodes"
+            },
+            {
+              "value": 929,
+              "unit": "tasks"
+            },
+            {
+              "value": 193,
+              "unit": "meshes"
+            },
+            {
+              "value": 880,
+              "unit": "taxels_per_hand"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "depth": "R",
+        "imu": "R",
+        "calibration": "R",
+        "geometry": "R/E",
+        "language": "H",
+        "actions": "H",
+        "interaction": "R/H"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "数据卡",
+            "en": "Data card"
+          },
+          "url": "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale"
+        },
+        {
+          "id": "project",
+          "label": {
+            "zh": "项目页",
+            "en": "Project"
+          },
+          "url": "https://touch-scale.github.io/"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2610.10288"
+        }
+      ]
+    },
+    {
+      "id": "awaken-human",
+      "name": "Awaken-Human",
+      "ref": "src-awaken-human",
+      "section": "6.1",
+      "publication": "2026-11-19",
+      "publisher": "EngineAI",
+      "viewpoint": {
+        "zh": "[PICO][src-pico] 头显，当前小档案包为校正后的左眼视频",
+        "en": "[PICO][src-pico] headset; the current archive tier contains undistorted left-eye video"
+      },
+      "formats": {
+        "zh": "TAR.ZST、视频、追踪记录、动作标注、清单和校验值",
+        "en": "TAR.ZST archives, video, tracking logs, action labels, manifest and checksums"
+      },
+      "modalities": {
+        "zh": "头戴 RGB、设备估计的头部/全身/手部追踪、相机标定与时间动作标签",
+        "en": "Head-mounted RGB, device-estimated head/body/hand tracking, camera calibration and temporal action labels"
+      },
+      "value": {
+        "zh": "全身活动与操作可迁移表征",
+        "en": "Transferable whole-body activity and manipulation representations"
+      },
+      "first_step": {
+        "zh": "先读记录索引和分卷清单，再取样确认相机标定、追踪覆盖和动作标签。",
+        "en": "Read the recording index and archive manifest, then sample calibration, tracking coverage and temporal action labels."
+      },
+      "verification_note": {
+        "zh": "论文的双目采集规格与实际托管档分别记录；动作标签不代表机器人的可执行控制。",
+        "en": "Track stereo acquisition in the paper separately from the hosted archive. Action labels are not executable robot control."
+      },
+      "privacy_note": {
+        "zh": "日常活动、全身和手部轨迹可能识别参与者；按发布方要求分享入口而非数据或其副本。",
+        "en": "Everyday activity and body or hand trajectories can identify participants. Share the official link rather than data or copies, as required by the publisher."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "mixed",
+        "license": "EngineAI Academic Research Dataset License v1.0",
+        "note": {
+          "zh": "200h 档可直接下载，800h 档需人工审批。两档分别确认许可及资产范围，公开条款均限非商业学术研究并限制再分发。",
+          "en": "The 200h tier is directly downloadable and the 800h tier requires manual approval. Both published terms limit use to noncommercial academic research and restrict redistribution. Verify the scope of each tier separately."
+        },
+        "source_ids": [
+          "200h-card",
+          "800h-access"
+        ]
+      },
+      "releases": [
+        {
+          "id": "paper-corpus",
+          "scope": "paper",
+          "label": {
+            "zh": "论文全量口径",
+            "en": "Paper corpus"
+          },
+          "metrics": [
+            {
+              "value": 50000,
+              "unit": "hours",
+              "qualifier": "approx"
+            }
+          ],
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "id": "200h-hosted",
+          "scope": "released",
+          "label": {
+            "zh": "200h 档文件清单",
+            "en": "200h archive manifest"
+          },
+          "metrics": [
+            {
+              "value": 12698,
+              "unit": "recordings"
+            },
+            {
+              "value": 198.482,
+              "unit": "hours"
+            }
+          ],
+          "source_ids": [
+            "200h-card"
+          ],
+          "access": {
+            "status": "open",
+            "license": "EngineAI Academic Research Dataset License v1.0"
+          }
+        },
+        {
+          "id": "800h-application",
+          "scope": "announced",
+          "label": {
+            "zh": "800h 单独申请档",
+            "en": "Separate 800h application tier"
+          },
+          "metrics": [],
+          "source_ids": [
+            "800h-access",
+            "200h-card"
+          ],
+          "access": {
+            "status": "gated",
+            "license": "EngineAI Academic Research Dataset License v1.0"
+          }
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "hand": "E/△",
+        "body": "E",
+        "calibration": "R",
+        "trajectory": "E/△",
+        "language": "A/△",
+        "undistortion": "R",
+        "actions": "A/△"
+      },
+      "sources": [
+        {
+          "id": "200h-card",
+          "label": {
+            "zh": "200h 数据卡",
+            "en": "200h data card"
+          },
+          "url": "https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human"
+        },
+        {
+          "id": "800h-access",
+          "label": {
+            "zh": "800h 申请",
+            "en": "800h application"
+          },
+          "url": "https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-800h"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2611.26420"
+        }
+      ]
+    },
+    {
+      "id": "open-aoe",
+      "name": "Open-AoE",
+      "ref": "src-open-aoe",
+      "section": "6.1",
+      "publication": {
+        "zh": "2026-07 论文；2026-10-17 完成上传",
+        "en": "Paper in July 2026; uploads completed 2026-10-17"
+      },
+      "publisher": {
+        "zh": "inclusionAI / 蚂蚁研究",
+        "en": "inclusionAI / Ant Research"
+      },
+      "viewpoint": {
+        "zh": "随身手机第一视角；按采集模式及样本核对机位",
+        "en": "Body-worn first-person phone footage; verify viewpoint by capture mode and sample"
+      },
+      "formats": "MP4 / JSON / NPZ",
+      "modalities": {
+        "zh": "RGB、校正视频、双语原子动作、估计手部和相机轨迹",
+        "en": "RGB, undistorted video, bilingual atomic actions, estimated hands and camera trajectories"
+      },
+      "value": {
+        "zh": "细粒度动作、手部几何与低成本采集对照",
+        "en": "Fine-grained actions, hand geometry and low-cost capture comparisons"
+      },
+      "first_step": {
+        "zh": "从 nano 开始，核对采集机位、原子动作时间段、去畸变与姿态字段。",
+        "en": "Start with nano and verify mounts, atomic action timestamps, undistortion and pose fields."
+      },
+      "verification_note": {
+        "zh": "论文与完成上传日期分别记。样例档与全量不叠加；轨迹 NPZ 的说明未提供逐帧深度图。",
+        "en": "Track the paper and upload completion dates separately. Sample tiers do not add to the full count. The documented trajectory NPZ does not include per-frame depth maps."
+      },
+      "privacy_note": {
+        "zh": "随身视频可能包含私密环境或旁观者。派生手部与相机资产的条款需单列核查。",
+        "en": "Body-worn footage can include private settings and bystanders. Check the terms for derived hand and camera assets separately."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "access": {
+        "status": "open",
+        "license": "Open-AoE Dataset License v1.0",
+        "note": {
+          "zh": "自定义数据条款允许带归因的研究和商业使用，包括按条款为模型及衍生物归因；手部、轨迹和相关可视化还受 MANO 条款约束。代码 Apache-2.0。",
+          "en": "Custom terms allow research and commercial use with attribution, including the specified attribution for models and derivatives. Hand assets, camera trajectories and related visualizations also have MANO terms. Code is Apache-2.0."
+        },
+        "source_ids": [
+          "card",
+          "license",
+          "code"
+        ]
+      },
+      "releases": [
+        {
+          "id": "full",
+          "scope": "released",
+          "label": {
+            "zh": "全量上传",
+            "en": "Full upload"
+          },
+          "metrics": [
+            {
+              "value": 2000,
+              "unit": "hours",
+              "qualifier": "approx"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        },
+        {
+          "id": "nano",
+          "scope": "sample",
+          "label": {
+            "zh": "nano 样例",
+            "en": "Nano sample"
+          },
+          "metrics": [
+            {
+              "value": 3,
+              "unit": "hours",
+              "qualifier": "approx"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        },
+        {
+          "id": "tiny",
+          "scope": "sample",
+          "label": {
+            "zh": "tiny 样例",
+            "en": "Tiny sample"
+          },
+          "metrics": [
+            {
+              "value": 100,
+              "unit": "hours",
+              "qualifier": "approx"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "hand": "E",
+        "calibration": "R/E",
+        "trajectory": "E",
+        "language": "A/H",
+        "undistortion": "R",
+        "actions": "A/H"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "托管与更新记录",
+            "en": "Hosting and release notes"
+          },
+          "url": "https://huggingface.co/datasets/inclusionAI/OpenAoE-2000h"
+        },
+        {
+          "id": "license",
+          "label": {
+            "zh": "数据条款",
+            "en": "Data terms"
+          },
+          "url": "https://huggingface.co/datasets/inclusionAI/OpenAoE-2000h/blob/main/LICENSE"
+        },
+        {
+          "id": "code",
+          "label": {
+            "zh": "代码",
+            "en": "Code"
+          },
+          "url": "https://github.com/ant-research/Open-AoE"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2607.14183"
+        }
+      ]
+    },
+    {
+      "id": "nextme-800",
+      "name": "NextMe-800 / NextAct",
+      "ref": "src-nextme-800-nextact",
+      "section": "6.2",
+      "role": {
+        "zh": "A/B：长程记录与基准",
+        "en": "A/B: Long-form recordings and benchmark"
+      },
+      "publication": {
+        "zh": "2026-10-01 论文，2026-11-28 修订",
+        "en": "2026-10-01 paper, revised 2026-11-28"
+      },
+      "viewpoint": {
+        "zh": "单人头戴 Aria，部分扩展组件继承 EgoLife",
+        "en": "Single Aria wearer, with an EgoLife-derived component"
+      },
+      "modalities": {
+        "zh": "约 1 fps 的 RGB 帧、gaze、音频、转录与分层描述",
+        "en": "Approximately 1 fps RGB frames, gaze, audio, transcripts and hierarchical captions"
+      },
+      "value": {
+        "zh": "长程记忆、预测和个性化建模",
+        "en": "Long-term memory, anticipation and personalization"
+      },
+      "first_step": {
+        "zh": "获准后抽一段源记录，核对实际帧率、gaze 时间键及 NextAct 题目索引。",
+        "en": "After approval, check frame rate, gaze keys and NextAct question indices for one source recording."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "verification_note": {
+        "zh": "录制时长与实际托管抽帧口径分列，EgoLife 派生部分保留独立来源。",
+        "en": "Track original recording duration and hosted frame sampling separately. Keep provenance for the EgoLife-derived part."
+      },
+      "privacy_note": {
+        "zh": "连续生活记录、旁观者、声音和位置线索；发布方做过遮挡与变声。",
+        "en": "Lifelog, bystanders, audio and location clues. The publisher applied masking and voice transformation."
+      },
+      "access": {
+        "status": "gated",
+        "license": "CC BY-NC 4.0",
+        "note": {
+          "zh": "数据卡要求学术研究或评测，商业用途需书面许可。EgoLife 部分按源条款处理。",
+          "en": "The card limits use to academic research or evaluation and requires written permission for commercial use. Check source terms for EgoLife material."
+        },
+        "source_ids": [
+          "card"
+        ]
+      },
+      "releases": [
+        {
+          "id": "hosted-nextme",
+          "scope": "released",
+          "label": "NextMe-800",
+          "metrics": [
+            {
+              "value": 795,
+              "unit": "hours"
+            },
+            {
+              "value": 527,
+              "unit": "recordings"
+            },
+            {
+              "value": 114,
+              "unit": "days"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        },
+        {
+          "id": "nextact",
+          "scope": "released",
+          "label": "NextAct",
+          "metrics": [
+            {
+              "value": 1500,
+              "unit": "evaluation_points"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R/△",
+        "audio": "R/△",
+        "gaze": "E",
+        "language": "A/△",
+        "qa": "△",
+        "actions": "A/△"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "数据卡和申请",
+            "en": "Data card and access"
+          },
+          "url": "https://huggingface.co/datasets/mmm8383/NextMe-800"
+        },
+        {
+          "id": "project",
+          "label": {
+            "zh": "项目页",
+            "en": "Project"
+          },
+          "url": "https://kkkkawayi.github.io/nextme-800/"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2610.01461"
+        }
+      ]
+    },
+    {
+      "id": "egodepth-bench",
+      "name": "EgoDepth-Bench",
+      "ref": "src-egodepth-bench",
+      "section": "6.2",
+      "role": {
+        "zh": "B：几何专项基准",
+        "en": "B: Geometry benchmark"
+      },
+      "publication": {
+        "zh": "2026-11-23 论文，2026-12-01 公告",
+        "en": "2026-11-23 paper, 2026-12-01 announcement"
+      },
+      "viewpoint": {
+        "zh": "同步多相机第一视角操作",
+        "en": "Synchronized multiview egocentric manipulation"
+      },
+      "modalities": {
+        "zh": "6 路标定 RGB、由 5 套主动红外双目重建的参考深度",
+        "en": "Six calibrated RGB views and reference depth reconstructed from five active-infrared stereo modules"
+      },
+      "value": {
+        "zh": "多视角尺度深度、手和操作物体上的几何评测",
+        "en": "Metric depth and hand/object geometry evaluation"
+      },
+      "first_step": {
+        "zh": "从单地点取片段，核对 RGB 与深度时刻、尺度和分割覆盖；划分按物理地点。",
+        "en": "Start with one site and check timestamps, metric scale and region coverage. Keep the site-based split."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "verification_note": {
+        "zh": "同步时刻、录制时长和相机数各有口径。深度是校验过的重建参考。",
+        "en": "Record synchronized timestamps, durations and camera counts separately. Depth is a validated reconstruction reference."
+      },
+      "privacy_note": {
+        "zh": "真实操作与物理场地，逐片段核对可识别背景和物体。",
+        "en": "Real manipulation and sites. Review clips for identifiable backgrounds and objects."
+      },
+      "access": {
+        "status": "open",
+        "license": "CC BY-SA 4.0",
+        "note": {
+          "zh": "数据与标注适用数据卡条款，SDK 另为 Apache-2.0。",
+          "en": "The card covers data and annotations; the SDK is separately Apache-2.0."
+        },
+        "source_ids": [
+          "card",
+          "sdk"
+        ]
+      },
+      "releases": [
+        {
+          "id": "benchmark",
+          "scope": "released",
+          "label": {
+            "zh": "基准数据",
+            "en": "Benchmark"
+          },
+          "metrics": [
+            {
+              "value": 941233,
+              "unit": "timestamps"
+            },
+            {
+              "value": 37,
+              "unit": "sites"
+            },
+            {
+              "value": 1155,
+              "unit": "recordings"
+            },
+            {
+              "value": 8.72,
+              "unit": "hours"
+            }
+          ],
+          "source_ids": [
+            "release",
+            "paper"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "depth": "E",
+        "calibration": "R",
+        "interaction": "△"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "数据卡",
+            "en": "Data card"
+          },
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench"
+        },
+        {
+          "id": "release",
+          "label": {
+            "zh": "发布与演示",
+            "en": "Release and demos"
+          },
+          "url": "https://www.genrobot.com/blog/egodepth-bench"
+        },
+        {
+          "id": "sdk",
+          "label": "SDK",
+          "url": "https://github.com/Chris004869/EgoDepth-Bench"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2611.30734"
+        }
+      ]
+    },
+    {
+      "id": "ropedia-xperience-2",
+      "name": "Ropedia Xperience 2",
+      "ref": "src-ropedia-xperience-2",
+      "section": "6.2",
+      "role": {
+        "zh": "A/B：移动影像、扫描与空间监督",
+        "en": "A/B: Wearable recordings, scans and spatial supervision"
+      },
+      "publication": "2026-11-12",
+      "viewpoint": {
+        "zh": "穿戴式多鱼眼与独立场景扫描",
+        "en": "Wearable fisheye rig and separate scene scans"
+      },
+      "modalities": {
+        "zh": "4 路鱼眼、IMU、4 通道音频、空间扫描与位姿",
+        "en": "Four fisheye views, IMU, four-channel audio, spatial scans and pose"
+      },
+      "value": {
+        "zh": "第一视角空间理解、SLAM 和重建",
+        "en": "Egocentric spatial understanding, SLAM and reconstruction"
+      },
+      "first_step": {
+        "zh": "取首批一个场景，区分场景扫描与移动录制并核对时间单位、标定和配准覆盖。",
+        "en": "Pick one scene from the first batch. Separate the scan and wearable recording, and check time units, calibration and registration coverage."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "verification_note": {
+        "zh": "首批未提供完整的录制到扫描配准。",
+        "en": "The first batch does not include full recording-to-scan registration."
+      },
+      "privacy_note": {
+        "zh": "家庭与公共空间的影像、音频和几何可暴露场所及个人信息。",
+        "en": "Home and public-space imagery, audio and geometry may expose places and personal information."
+      },
+      "access": {
+        "status": "open",
+        "license": "CC BY-NC 4.0",
+        "note": {
+          "zh": "数据卡为非商业使用，商业许可另询。",
+          "en": "The card covers noncommercial use; commercial licensing is separate."
+        },
+        "source_ids": [
+          "card"
+        ]
+      },
+      "releases": [
+        {
+          "id": "paper-corpus",
+          "scope": "paper",
+          "label": {
+            "zh": "论文语料",
+            "en": "Paper corpus"
+          },
+          "metrics": [
+            {
+              "value": 1589,
+              "unit": "scans"
+            },
+            {
+              "value": 4230,
+              "unit": "recordings"
+            },
+            {
+              "value": 131,
+              "unit": "hours"
+            }
+          ],
+          "source_ids": [
+            "paper"
+          ]
+        },
+        {
+          "id": "first-batch",
+          "scope": "released",
+          "label": {
+            "zh": "首批托管",
+            "en": "Hosted first batch"
+          },
+          "metrics": [
+            {
+              "value": 126,
+              "unit": "scenes"
+            },
+            {
+              "value": 1.07,
+              "unit": "tb",
+              "qualifier": "approx"
+            }
+          ],
+          "source_ids": [
+            "card"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "R",
+        "audio": "R",
+        "imu": "R",
+        "calibration": "R",
+        "trajectory": "E",
+        "geometry": "△",
+        "language": "△",
+        "actions": "△"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "首批数据卡",
+            "en": "First-batch data card"
+          },
+          "url": "https://huggingface.co/datasets/ropedia-ai/Ropedia-Xperience-2"
+        },
+        {
+          "id": "code",
+          "label": {
+            "zh": "官方代码",
+            "en": "Official code"
+          },
+          "url": "https://github.com/Ropedia/Ropedia-Xperience-2"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2611.17060"
+        }
+      ]
+    },
+    {
+      "id": "zego",
+      "name": "ZEGO",
+      "ref": "src-zego",
+      "section": "6.2",
+      "role": {
+        "zh": "B：网络采集派生索引与标注",
+        "en": "B: Web-derived index and annotations"
+      },
+      "publication": "2026-11-27",
+      "viewpoint": {
+        "zh": "头戴、胸戴与固定俯视混合",
+        "en": "Mixed head/chest camera and fixed overhead views"
+      },
+      "modalities": {
+        "zh": "源视频索引、时间段、动作描述等 JSON；不提供源视频",
+        "en": "JSON for source-video indices, segments and descriptions; source videos are not included"
+      },
+      "value": {
+        "zh": "大规模手部作业检索与可用语料筛查",
+        "en": "Large-scale hand-work retrieval and corpus screening"
+      },
+      "first_step": {
+        "zh": "获准后读取少量 JSON，按机位和源 URL 去重，逐源核对视频权利。",
+        "en": "With access, inspect a small JSON shard, deduplicate by viewpoint and URL, and verify video rights per source."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 3,
+      "verification_note": {
+        "zh": "L3 仅覆盖标注。Clean 为 Core 子集，两者的索引时长不叠加。",
+        "en": "L3 covers annotations only. Clean is a subset of Core; do not sum the indexed durations."
+      },
+      "privacy_note": {
+        "zh": "网络视频来源与机位混合，需判断视频权利、人物和户内场景信息。",
+        "en": "Mixed web sources and viewpoints. Assess upstream rights and identifiable people or indoor settings."
+      },
+      "access": {
+        "status": "gated",
+        "license": "ZEGO research terms",
+        "note": {
+          "zh": "门控仅覆盖索引与标注。原始视频按来源另核，数据卡限研究使用。",
+          "en": "The gate covers the index and annotations. The card limits them to research use; original video rights are source-specific."
+        },
+        "source_ids": [
+          "card"
+        ]
+      },
+      "releases": [
+        {
+          "id": "core-index",
+          "scope": "released",
+          "label": {
+            "zh": "Core 索引",
+            "en": "Core index"
+          },
+          "metrics": [
+            {
+              "value": 39400.16,
+              "unit": "hours"
+            },
+            {
+              "value": 5117314,
+              "unit": "clips"
+            }
+          ],
+          "source_ids": [
+            "card",
+            "paper"
+          ]
+        },
+        {
+          "id": "clean-index",
+          "scope": "released",
+          "label": {
+            "zh": "Clean 子集索引",
+            "en": "Clean subset index"
+          },
+          "metrics": [
+            {
+              "value": 21018.85,
+              "unit": "hours"
+            },
+            {
+              "value": 2583138,
+              "unit": "clips"
+            }
+          ],
+          "source_ids": [
+            "card",
+            "paper"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "I/△",
+        "language": "A",
+        "actions": "A"
+      },
+      "sources": [
+        {
+          "id": "card",
+          "label": {
+            "zh": "标注数据卡",
+            "en": "Annotation data card"
+          },
+          "url": "https://huggingface.co/datasets/zatt-ai/ZEGO"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2611.37282"
+        }
+      ]
+    },
+    {
+      "id": "egocarbs",
+      "name": "EgoCARBS",
+      "ref": "src-egocarbs",
+      "section": "6.2",
+      "role": {
+        "zh": "B：声学行为基准观察项",
+        "en": "B: Acoustic activity benchmark to watch"
+      },
+      "publication": "2026-11-25",
+      "viewpoint": {
+        "zh": "头戴 ego 与同步 exo",
+        "en": "Head-mounted ego and synchronized exo"
+      },
+      "modalities": {
+        "zh": "论文报告眼镜和手表主动声学、音频、IMU 与 ego/exo 视频",
+        "en": "Paper reports active acoustics on glasses and watch, audio, IMU, and ego/exo video"
+      },
+      "value": {
+        "zh": "厨房动作理解与穿戴传感器对照",
+        "en": "Kitchen action understanding and wearable sensing comparison"
+      },
+      "first_step": {
+        "zh": "关注作者的数据发布与条款，当前从论文和公开示例核验模态。",
+        "en": "Track the authors' release and terms. Use the paper and public demos to verify described modalities."
+      },
+      "checked_on": "2026-12-03",
+      "verification_level": 1,
+      "verification_note": {
+        "zh": "论文和展示可查看，未确认可下载数据。",
+        "en": "The paper and demonstrations are available; downloadable data are unconfirmed."
+      },
+      "privacy_note": {
+        "zh": "家庭厨房、视频与可穿戴音频，在确定数据分发前保留为观察项。",
+        "en": "Home kitchens, video and wearable audio. Keep on the watch list pending data distribution."
+      },
+      "access": {
+        "status": "unreleased",
+        "license": "—",
+        "note": {
+          "zh": "项目页的数据与代码入口标为即将发布，实际数据许可待确认。",
+          "en": "The project labels data and code as coming soon. Data terms remain unverified."
+        },
+        "source_ids": [
+          "project"
+        ]
+      },
+      "releases": [
+        {
+          "id": "paper-corpus",
+          "scope": "paper",
+          "label": {
+            "zh": "论文报告",
+            "en": "Paper report"
+          },
+          "metrics": [
+            {
+              "value": 11.4,
+              "unit": "hours"
+            },
+            {
+              "value": 15,
+              "unit": "participants"
+            },
+            {
+              "value": 4019,
+              "unit": "action_annotations"
+            }
+          ],
+          "source_ids": [
+            "paper"
+          ]
+        }
+      ],
+      "signals": {
+        "video": "P",
+        "audio": "P",
+        "imu": "P",
+        "actions": "P"
+      },
+      "sources": [
+        {
+          "id": "project",
+          "label": {
+            "zh": "项目状态",
+            "en": "Project status"
+          },
+          "url": "https://saif-mahmud.github.io/projects/ego-carbs/"
+        },
+        {
+          "id": "paper",
+          "label": {
+            "zh": "论文",
+            "en": "Paper"
+          },
+          "url": "https://arxiv.org/abs/2611.33565"
+        }
+      ]
+    }
+  ]
+}

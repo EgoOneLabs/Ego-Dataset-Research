@@ -8,4 +8,6 @@
 
 - [ ] 核对视角、动作语义、规模单位、访问和许可字段
 - [ ] 同步受影响的主表、矩阵、待验证项或资料源
+- [ ] 核对双语事实及引用一致，台账有改动时重新生成两份报告
+- [ ] 运行 `python3 scripts/sync_catalog.py --check`
 - [ ] 运行 `python3 scripts/check_docs.py`
